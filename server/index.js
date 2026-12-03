@@ -212,12 +212,16 @@ app.post('/api/mentor/chat', async (req, res) => {
   }
 });
 
-app.listen(PORT, () => {
-  console.log(`CareerOS server listening on http://localhost:${PORT}`);
-  console.log(
-    GEMINI_API_KEY
-      ? `Gemini AI: LIVE mode (${GEMINI_MODEL})`
-      : 'Gemini AI: DEMO ASSISTANT mode (set GEMINI_API_KEY in .env for live Gemini)'
-  );
-});
+if (require.main === module) {
+  app.listen(PORT, () => {
+    console.log(`CareerOS server listening on http://localhost:${PORT}`);
+    console.log(
+      GEMINI_API_KEY
+        ? `Gemini AI: LIVE mode (${GEMINI_MODEL})`
+        : 'Gemini AI: DEMO ASSISTANT mode (set GEMINI_API_KEY in .env for live Gemini)'
+    );
+  });
+}
+
+module.exports = app;
 
